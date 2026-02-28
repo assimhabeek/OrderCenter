@@ -2,7 +2,7 @@
 
 A Shopify App for Advanced Order Pre-Processing
 
-Orders Center is a Shopify app that adds a programmable logic layer between order creation and fulfillment.
+Orders Center is a Shopify app that introduces a programmable logic layer between order creation and fulfillment.
 
 It enables merchants to validate, enrich, route, or block orders before they move further into operational workflows.
 
@@ -10,71 +10,107 @@ Built with Angular (admin interface) and PHP (processing engine).
 
 🎯 Why It Exists
 
-Shopify processes orders immediately after they are placed.
+Shopify processes orders instantly.
 
-But many businesses need:
+But growing businesses often require:
 
-Custom validation rules
+Risk validation
 
-Risk filtering
+B2B approval workflows
 
-B2B approval flows
+Custom tagging logic
 
-ERP compatibility checks
+ERP / WMS pre-validation
 
-Operational tagging logic
+Operational safeguards
 
-Orders Center acts as a controlled interception layer using Shopify webhooks and API integrations.
+Orders Center acts as a controlled interception layer using Shopify webhooks and secure API integrations.
 
 ⚙️ Core Features
 
-🔔 Real-time order interception via Shopify webhooks
+🔔 Real-time order interception (orders/create, orders/paid)
 
-🧠 Rule-based order validation engine
+🧠 Rule-based validation engine
 
-🏷 Automatic tagging & order metadata enrichment
+🏷 Automatic tagging & metadata enrichment
 
-🚫 Conditional order blocking or hold logic
+🚫 Conditional order blocking / hold logic
 
-🔄 External API integrations before fulfillment
+🔄 External API integrations
 
 📊 Processing logs & audit history
 
-🏗 Architecture
-Frontend (Admin Dashboard)
+🛡 HMAC webhook verification
 
-Built with Angular
+🏗 Architecture
+Frontend (Embedded Admin UI)
+
+Angular SPA
 
 Embedded inside Shopify Admin
 
-Rule configuration UI
+Rule configuration dashboard
 
-Order logs & monitoring
+Order monitoring & logs
 
 Settings management
 
 Backend (Processing Engine)
 
-Built with PHP
+PHP-based service
 
-Webhook verification (HMAC validation)
+Webhook verification & authentication
 
-Order rule evaluation
+Rule evaluation engine
 
-API communication layer
+External API orchestration
 
 Database persistence
 
-Queue-based processing (if applicable)
+Optional queue-based processing
 
 🔌 Shopify Integration
 
-Orders Center integrates directly with:
+OAuth authentication flow
 
-orders/create
+Webhook subscriptions
 
-orders/paid
+Shopify Admin API integration
 
-orders/updated
+Orders are intercepted, validated, and optionally modified before operational workflows continue.
 
-Using the Shopify Admin API and secure OAuth authentication.
+🔄 CI/CD with GitHub Actions
+
+This repository uses GitHub Actions for automated workflows:
+
+✅ Frontend build validation
+
+✅ Backend dependency checks
+
+✅ Linting & static analysis
+
+✅ Automated test execution
+
+✅ Deployment pipeline (staging/production)
+
+Example Workflow
+
+On pull request:
+
+Install dependencies
+
+Run Angular build
+
+Run PHP tests
+
+Run linters
+
+On merge to main:
+
+Build production assets
+
+Run full test suite
+
+Deploy to server
+
+CI ensures stability before every release.
